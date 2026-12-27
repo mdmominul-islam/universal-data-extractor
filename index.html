@@ -1,19 +1,65 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Universal Data Extractor</title><link rel="stylesheet" href="style.css"></head><body>
-<nav><b>Universal Data Extractor</b><a href="#extract">Extract</a><a href="#profile">Profiles</a><a href="#help">Autofill help</a></nav>
-<main>
-<p id="status" role="status"></p>
-<section id="extract"><h1>Extract from documents</h1>
-<label>PDF, DOCX, TXT, JPG or PNG (up to 20 MB each)<input id="files" type="file" multiple accept=".pdf,.docx,.txt,.jpg,.jpeg,.png"></label>
-<label class="inline"><input id="force" type="checkbox"> Run OCR on every PDF page</label>
-<label>Original text (you can paste or correct it)<textarea id="text" rows="10"></textarea></label>
-<button id="run">Add details to current profile</button></section>
-<section id="profile"><h1>Profiles</h1><p id="stats"></p>
-<div class="bar"><select id="list" aria-label="Current profile"></select><button id="new">New profile</button><button id="del">Delete profile</button></div>
-<div class="bar"><input id="search" placeholder="Search fields" aria-label="Search fields"><button id="add">Add field</button></div>
-<div id="fields"></div>
-<div class="bar"><button id="copy">Copy for extension</button><button id="json">Export JSON</button><button id="csv">Export CSV</button><label>Import JSON<input id="imp" type="file" accept=".json"></label></div></section>
-<section id="help"><h1>Autofill a form</h1><ol><li>Load the <code>extension</code> folder at chrome://extensions (Developer mode, Load unpacked).</li><li>Press “Copy for extension” on your profile.</li><li>Open the form, open the extension, paste, then press Scan.</li><li>Check the matches, press Fill, then submit the form yourself.</li></ol><p>Profiles are stored unencrypted in this browser. Clearing site data deletes them, so keep a JSON export.</p></section>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
-<script src="extract.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universal Data Extractor</title>
+  <link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+  <nav>
+    <b>Universal Data Extractor</b>
+    <a href="#extract">Extract</a>
+    <a href="#profile">Profiles</a>
+    <a href="#help">Autofill help</a>
+  </nav>
+  <main>
+    <p id="status" role="status"></p>
+    <section id="extract">
+      <h1>Extract from documents</h1>
+      <label>PDF, DOCX, TXT, JPG or PNG (up to 20 MB each)
+        <input id="files" type="file" multiple accept=".pdf,.docx,.txt,.jpg,.jpeg,.png">
+      </label>
+      <label class="inline"><input id="force" type="checkbox"> Run OCR on every PDF page</label>
+      <label>Original text (you can paste or correct it)
+        <textarea id="text" rows="10"></textarea>
+      </label>
+      <button id="run">Add details to current profile</button>
+    </section>
+    <section id="profile">
+      <h1>Profiles</h1>
+      <p id="stats"></p>
+      <div class="bar">
+        <select id="list" aria-label="Current profile"></select>
+        <button id="new">New profile</button>
+        <button id="del">Delete profile</button>
+      </div>
+      <div class="bar">
+        <input id="search" placeholder="Search fields" aria-label="Search fields">
+        <button id="add">Add field</button>
+      </div>
+      <div id="fields"></div>
+      <div class="bar">
+        <button id="copy">Copy for extension</button>
+        <button id="json">Export JSON</button>
+        <button id="csv">Export CSV</button>
+        <label>Import JSON <input id="imp" type="file" accept=".json"></label>
+      </div>
+    </section>
+    <section id="help">
+      <h1>Autofill a form</h1>
+      <ol>
+        <li>Load the <code>extension</code> folder at <code>chrome://extensions</code> (Developer mode → Load unpacked).</li>
+        <li>Press “Copy for extension” on your profile.</li>
+        <li>Open the form, open the extension, paste, then press Scan.</li>
+        <li>Check the matches, press Fill, then submit the form yourself.</li>
+      </ol>
+      <p>Profiles are stored unencrypted in this browser. Clearing site data deletes them, so keep a JSON export.</p>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <script src="web/extract.js"></script>
+  <script src="web/app.js"></script>
+</body>
+</html>
