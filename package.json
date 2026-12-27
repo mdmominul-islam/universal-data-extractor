@@ -1,9 +1,9 @@
 {
   "name": "universal-data-extractor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Browser-based document data extraction and form autofill extension",
   "scripts": {
-    "test": "node tests/test.js"
+    "test": "node --check app.js && node --check extract.js && node --check popup.js && node --check extension/popup.js && node tests/test.js"
   }
 }
